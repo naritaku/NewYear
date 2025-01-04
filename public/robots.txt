@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://newyear-nengajo.web.app/sitemap.xml
