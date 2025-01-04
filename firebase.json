@@ -3,7 +3,7 @@
     "public": "public",
     "ignore": [
       "firebase.json",
-      "README.md",
+      "**/README.md",
       "**/.*",
       "**/node_modules/**"
     ],
@@ -11,6 +11,14 @@
       {
         "source": "/google4680b647fb998dae.html",
         "destination": "/google4680b647fb998dae.html"
+      },
+      {
+        "source": "/robots.txt",
+        "destination": "/robots.txt"
+      },
+      {
+        "source": "/sitemap.xml",
+        "destination": "/sitemap.xml"
       },
       {
         "source": "/2020/:file*",
