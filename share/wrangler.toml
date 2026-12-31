@@ -1,0 +1,13 @@
+name = "hitsuji"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[[rules]]
+type = "Data"
+globs = ["**/*.bin"]
+fallthrough = true
+
+# シェアされた絵の保存場所。id を書かなければ、初回のデプロイ時に自動で作られる
+[[kv_namespaces]]
+binding = "DRAWINGS"

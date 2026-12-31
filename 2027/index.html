@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐏 Happy New Year 2027</title>
+    <link rel="icon" href="/2027/favicon.ico">
+    <link rel="manifest" href="/2027/site.webmanifest">
+    <meta name="theme-color" content="#c8281a">
+    <meta name="description" content="2027年の未年にちなんで、あなたの描いた羊を判定する年賀状です。30秒で遊べて、最後におみくじが出ます。">
+    <meta property="og:title" content="🐏 Happy New Year 2027">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://newyear-nengajo.web.app/2027/">
+    <meta property="og:image" content="https://newyear-nengajo.web.app/2027/img/card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:description" content="2027年の未年にちなんで、あなたの描いた羊を判定する年賀状です。30秒で遊べて、最後におみくじが出ます。">
+    <meta property="og:site_name" content="naritaku 年賀状">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&display=swap">
+    <link rel="stylesheet" href="/2027/sheep.css?v=2">
+</head>
+
+<body>
+    <main>
+        <canvas id="pad" aria-label="羊を描く場所"></canvas>
+        <h1>羊を描いてね</h1>
+        <div id="verdict" role="status" hidden></div>
+        <canvas id="stamp" width="300" height="300" role="img" hidden></canvas>
+        <section id="start">
+            <p class="greet">明けまして<br>おめでとうございます<br>今年もよろしく<br>お願いします</p>
+            <svg id="art" viewBox="0 0 220 170" aria-hidden="true">
+                <path pathLength="1" d="M62 60c-4-20 20-30 32-18 8-16 34-16 40 0 14-12 38 0 34 20 18 4 20 30 4 38 2 18-20 28-34 16-10 14-34 14-42 0-16 10-36-2-34-20-18-6-16-32 0-36z"/>
+                <path pathLength="1" d="M55 64c-13-5-27 2-29 16-2 15 5 28 17 29 9 .5 13-8 12-17"/>
+                <path pathLength="1" d="M52 62c2-16 26-18 27-2 1 13-17 14-17 3 0-6 8-7 9-1"/>
+                <path pathLength="1" d="M41 82v5"/>
+                <path pathLength="1" d="M84 121l-1 22M102 126v19M134 125v20M150 121l1 21"/>
+            </svg>
+            <p class="note">未年なので、描いた羊を判定する年賀状を作りました。最後におみくじが出ます。</p>
+        </section>
+    </main>
+    <footer>
+        <div id="judges" role="group" aria-label="判定するAI（軽い順）"></div>
+        <div id="out" role="status"><div id="a"></div><div id="b"></div><div id="c"></div></div>
+        <nav>
+            <button id="pen" aria-label="ペン" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-5L16.5 3.7a1.6 1.6 0 0 1 2.3 0l1.5 1.5a1.6 1.6 0 0 1 0 2.3L9 18.8 4 20zM14 6.2l3.8 3.8"/></svg></button>
+            <button id="eraser" aria-label="消しゴム" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 20l-5-5a1.6 1.6 0 0 1 0-2.3L12.700 3.500a1.600 1.600 0 0 1 2.300 0l5.500 5.500a1.600 1.600 0 0 1 0 2.300L11.800 20zM8 8.200l7.800 7.800M6 20h15"/></svg></button>
+            <button id="undo">戻す</button><button id="clear">全消し</button>
+        </nav>
+        <button id="again">もう一回</button>
+        <button id="go">判定</button>
+        <button id="begin">羊を描く</button>
+        <a id="how" href="/2027/how.html">裏側の仕組み</a>
+        <a id="privacy" href="/2027/privacy.html">プライバシーポリシー</a>
+        <small id="credit">学習データ: <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! Dataset</a>（Google, CC BY 4.0）</small>
+    </footer>
+    <dialog id="sheet" aria-labelledby="share-title">
+        <h2 id="share-title">この年賀状をシェア</h2>
+        <img id="preview" alt="シェアされる画像" width="1200" height="630">
+        <div id="ask">
+            <p>描いた絵をサーバーに保存して、シェア用のリンクを作ります。よろしいですか？</p>
+            <ul>
+                <li>リンクを知っている人は、誰でも絵を見られます。名前や連絡先は描かないでください。</li>
+                <li>1年たつと自動で消えます。</li>
+            </ul>
+            <button id="agree">保存してシェアする</button>
+            <div class="tools"><button id="decline">保存しないでシェアする</button><button id="cancel">やめる</button></div>
+        </div>
+        <div id="send">
+        <p id="about"></p>
+        <div class="to">
+            <a id="x" target="_blank" rel="noopener">X</a>
+            <a id="line" target="_blank" rel="noopener">LINE</a>
+            <button id="more">ほかのアプリ</button>
+        </div>
+        <div class="tools"><button id="copy">リンクをコピー</button><a id="save" download="nengajo2027.png">画像を保存</a><button id="close">閉じる</button></div>
+        </div>
+        <a id="policy" href="/2027/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
+    </dialog>
+    <script src="/2027/model.js?v=2"></script>
+    <script src="/2027/fortunes.js?v=2"></script>
+    <script src="/2027/sheep.js?v=2"></script>
+</body>
+
+</html>

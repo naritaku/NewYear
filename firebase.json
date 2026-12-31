@@ -37,8 +37,36 @@
         "destination": "/2025/index.html"
       },
       {
+        "source": "/2027/:file*",
+        "destination": "/2027/:file*"
+      },
+      {
+        "source": "/2027/**",
+        "destination": "/2027/index.html"
+      },
+      {
         "source": "**",
-        "destination": "/2025/index.html"
+        "destination": "/2027/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/2027/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }

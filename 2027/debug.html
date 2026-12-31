@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>デバッグ: モデル比較</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/2027/favicon.ico">
+    <link rel="stylesheet" href="/2027/debug.css?v=2">
+</head>
+
+<body>
+    <header>
+        <h1>モデル比較</h1>
+        <a href="/2027/how.html">裏側の仕組み</a>
+    </header>
+    <div id="top">
+        <canvas id="pad" aria-label="絵を描く場所"></canvas>
+        <div id="side">
+            <canvas id="input" width="28" height="28" role="img" aria-label="モデルへの入力"></canvas>
+            <span>入力 28×28</span>
+            <button id="undo">戻す</button>
+            <button id="clear">全消し</button>
+        </div>
+    </div>
+    <p id="state" role="status">読み込み中</p>
+    <div id="tabs"><button id="table-tab" aria-pressed="true">確率の表</button><button id="layers-tab" aria-pressed="false">層の中身</button><select id="model" aria-label="モデル" hidden></select></div>
+    <div id="scroll" tabindex="0" aria-label="モデルごとの確率"><table id="table"></table></div>
+    <div id="inside" hidden>
+        <div id="flow" tabindex="0" aria-label="入力から出力までの各層の値"></div>
+        <p>画像は白いほど値が大きく、右へスクロールすると出力まで見られます。線は「値 × 重み」です。太いほど影響が大きく、赤は点を上げ、黒は下げます。</p>
+    </div>
+    <script src="/2027/model.js?v=2"></script>
+    <script src="/2027/layers.js?v=2"></script>
+    <script src="/2027/debug.js?v=2"></script>
+</body>
+
+</html>
