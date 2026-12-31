@@ -5,7 +5,7 @@
 // <絵> は線を詰めた文字列（詰め方は 2027/sheep.js の packDrawing）。保存するのもこの文字列で、画像は見に来たときに作る
 import templates from './templates.bin';
 
-const SITE = 'https://newyear-nengajo.web.app/';
+const SITE = 'https://newyear-nengajo.web.app/2027/';
 const W = 800, H = 420, ROW = W + 1;            // PNGの各行は先頭に1バイト付く
 const BOX = { x: 407, y: 177, w: 460, h: 287 }; // 絵を置く場所の中心と大きさ
 const PEN = 3.7, RAMP = 15;                     // 線の半分の太さと、白→墨の段階数（色番号0〜15）
