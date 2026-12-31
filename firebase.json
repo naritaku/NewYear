@@ -48,6 +48,26 @@
         "source": "**",
         "destination": "/2027/index.html"
       }
+    ],
+    "headers": [
+      {
+        "source": "/2027/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
     ]
   }
 }
