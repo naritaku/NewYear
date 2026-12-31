@@ -289,7 +289,6 @@ async function openShare() {
     const setLink = url => {
         link = url;
         $('x').href = `https://x.com/intent/post?${new URLSearchParams({ text: `${text}\n#羊を描いてね`, url })}`;
-        $('line').href = `https://social-plugins.line.me/lineit/share?${new URLSearchParams({ url, text })}`;
         $('more').onclick = () => navigator.share({ text: `${text}\n${url}`, ...(url === SITE && canSendImage() && { files: [card] }) }).catch(() => { });
     };
     const ready = (url, about) => {
