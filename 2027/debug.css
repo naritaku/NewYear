@@ -1,0 +1,56 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #fff; color: #1f1a18; color-scheme: light; font: 14px/1.4 "Hiragino Sans", "Noto Sans JP", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+header { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; background: #c8281a; color: #fff }
+h1 { margin: 0; font-size: 17px }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid #1f1a18; outline-offset: 2px }
+#top { display: grid; grid-template-columns: 1fr 84px; gap: 12px; padding: 12px 14px 0; max-width: 520px }
+#pad { width: 100%; height: min(62vw, 34vh, 330px); min-height: 196px; border: 1px solid; touch-action: none; cursor: crosshair }
+#side { display: flex; flex-direction: column; gap: 6px; font-size: 13px }
+#input { width: 84px; height: 84px; image-rendering: pixelated; background: #1f1a18 }
+button { min-height: 40px; border: 1px solid; border-radius: 0; background: none; color: inherit; font: inherit; touch-action: manipulation }
+#state { margin: 8px 14px; font-size: 13px; font-variant-numeric: tabular-nums }
+#scroll { overflow-x: auto; padding-bottom: 24px }
+table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap }
+th, td { padding: 3px 7px; border-bottom: 1px solid #1f1a1826; text-align: right; font-weight: 400 }
+thead th { font-size: 13px; vertical-align: bottom }
+thead .band { text-align: left; font-weight: 700 }
+.first { border-left: 1px solid #1f1a1880 }
+tr > :first-child { position: sticky; left: 0; background: #fff; text-align: left; padding-left: 10px; border-right: 1px solid #1f1a1880; border-left: 0 }
+tbody th { font-size: 19px; line-height: 1.2 }
+tbody .top { font-weight: 700; color: #c8281a }
+tbody .low { color: #1f1a1899 }
+tfoot th { font-size: 13px }
+tfoot tr:first-child > * { border-top: 1px solid }
+
+#tabs { display: flex; margin: 0 14px 10px; max-width: 492px }
+#tabs button { flex: none; padding: 0 10px }
+#tabs button + button { border-left: 0 }
+#tabs [aria-pressed=true] { background: #1f1a18; color: #fff }
+#inside { padding-bottom: 24px }
+#inside[hidden], #scroll[hidden] { display: none }
+#inside > p { display: block; margin: 0 14px 10px; max-width: 520px }
+select { flex: 1; min-width: 0; min-height: 40px; margin-left: 8px; padding: 0 6px; border: 1px solid; border-radius: 0; background: #fff; color: inherit; font: inherit; font-size: 16px }
+select[hidden] { display: none }
+@media (max-width: 699px) { #pad { height: 196px } }
+#flow { display: flex; overflow-x: auto; padding: 4px 14px 12px; font-variant-numeric: tabular-nums }
+#flow section { flex: none; width: 126px }
+#flow h2 { margin: 0; font-size: 14px; line-height: 20px; white-space: nowrap }
+#flow small { display: block; font-size: 12px; line-height: 18px }
+#flow h2 + small { white-space: nowrap }
+#flow p { margin: 4px 0 0; font-size: 12px; line-height: 1.5 }
+#flow .map, #flow .vector, #flow .output { height: 220px; margin: 8px 0 }
+#flow .map { display: grid; grid-template-columns: 52px 52px; grid-auto-rows: 52px; gap: 4px; align-content: center }
+#flow .map.one { grid-template-columns: 108px; grid-auto-rows: 108px }
+#flow canvas { width: 100%; height: 100%; background: #1f1a18; image-rendering: pixelated }
+#flow .vector { display: grid; grid-auto-rows: 22px; width: 64px; border: solid #1f1a18; border-width: 0 1px }
+#flow .vector span { display: grid; place-items: center; border-bottom: 1px solid #1f1a1880; font-size: 12px }
+#flow .vector span:first-child { border-top: 1px solid #1f1a1880 }
+#flow .output { display: grid; grid-template-rows: repeat(12, 1fr) }
+#flow .output div { display: grid; grid-template-columns: 24px 40px 44px; align-items: center; font-size: 12px; line-height: 1 }
+#flow .output i { font-style: normal; text-align: right }
+#flow .output b { font-weight: 400; text-align: right }
+#flow .output .top b, #flow .output .top i { font-weight: 700; color: #c8281a }
+.arrow { flex: none; width: 34px; padding-top: 142px; font-size: 20px; line-height: 28px; text-align: center }
+.lines { flex: none; width: 80px; margin: 46px 6px 0 -62px }
+.lines svg { display: block; width: 80px; height: 220px; fill: none }

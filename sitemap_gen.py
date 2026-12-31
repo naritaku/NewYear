@@ -7,6 +7,8 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 
 urls = [
     {"loc": BASE_URL,           "lastmod": TODAY, "priority": "1.0"},
+    {"loc": BASE_URL + "/2027", "lastmod": TODAY, "priority": "0.8"},
+    {"loc": BASE_URL + "/2027/how.html", "lastmod": TODAY, "priority": "0.5"},
     {"loc": BASE_URL + "/2025", "lastmod": TODAY, "priority": "0.8"},
     {"loc": BASE_URL + "/2020", "lastmod": TODAY, "priority": "0.8"},
 ]
