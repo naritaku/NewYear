@@ -90,7 +90,7 @@ function render() {
         return `<button data-i="${i}" aria-pressed="${i === active}" aria-label="${j.name} ${size(j.bytes)}${q ? ' ' + EMOJI[decide(q, j).top] : ''}">${q ? `<b>${EMOJI[decide(q, j).top]}</b>${size(j.bytes)}` : `<b>${size(j.bytes)}</b>`}</button>`;
     }).join('');
     $('stamp').hidden = $('verdict').hidden = !p;
-    document.body.classList.toggle('judged', !!p);   // 判定後は、道具のかわりに「もう一回」と「シェア」を出す
+    document.body.classList.toggle('judged', !!p);   // 判定後は、道具のかわりに「トップに戻る」と「シェア」を出す
     $('go').textContent = p ? 'シェア' : '判定';
     if (failed) show('読み込めませんでした', '通信を確認して、開き直してください');
     else if (!m) show('指で描いてね', '判定の準備をしています');
@@ -396,8 +396,9 @@ for (const id of ['pen', 'eraser']) $(id).onclick = () => {
 };
 $('undo').onclick = () => { const back = undoList.pop(); change(back); undoList.pop(); render(); };
 $('clear').onclick = () => { change([]); $('pen').click(); render(); };
-$('again').onclick = () => {   // 絵を消して表紙に戻る
+$('again').onclick = () => {   // 絵を消して表紙に戻る。前の絵は「戻す」でも戻らない
     $('clear').click();
+    undoList = [];
     $('start').hidden = false;
     document.body.classList.add('cover');
     render();
