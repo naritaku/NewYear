@@ -151,7 +151,7 @@ function change(next) {
 
 // ---- シェア ----
 const SITE = 'https://newyear-nengajo.web.app/2027/';
-const SHARE = '';  // share/ をデプロイしたURL（例: https://hitsuji.xxx.workers.dev）。空だとサムネは全員共通のカードになる
+const SHARE = 'https://hitsuji.naritaku.workers.dev';  // share/ をデプロイしたURL。空にするとサムネは全員共通のカードになる
 let card = null;   // 共有用の画像。押した瞬間に渡せるよう、判定したときに作っておく
 
 function verdict() {
